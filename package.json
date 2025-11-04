@@ -1,0 +1,22 @@
+{
+  "name": "json2csv",
+  "version": "1.0.0",
+  "description": "JSON  para CSV Converter",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "jest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.1",
+    "helmet": "^7.2.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}

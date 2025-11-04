@@ -1,0 +1,219 @@
+/* Reset básico e Fontes */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 20px 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+header {
+    text-align: center;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    color: #0056b3;
+    margin: 0;
+}
+
+/* Grid das caixas de texto */
+.converter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.io-box {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.label-with-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-icon {
+    background: none;
+    border: 1px solid #ccc;
+    padding: 4px 8px;
+    border-radius: 5px;
+}
+
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.95rem;
+    box-sizing: border-box; /* Para o padding não quebrar o layout */
+    resize: vertical;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.25);
+    outline: none;
+}
+
+/* Cor mais forte para o placeholder do JSON */
+textarea#json-input::placeholder {
+    color: #888; /* Um cinza legível e suave */
+}
+
+textarea#csv-output[readonly] {
+    background-color: #fff5f9; /* Um rosa pastel muito claro e suave */
+    color: #555;
+}
+
+/* Botões */
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+}
+.btn-primary:hover {
+    background-color: #0056b3;
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+.btn-secondary:hover {
+    background-color: #5a6268;
+    box-shadow: 0 4px 8px rgba(108, 117, 125, 0.2);
+}
+
+/* Mensagem de Erro */
+.error {
+    color: #d93025;
+    background-color: #fbeae9;
+    border: 1px solid #d93025;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 500;
+    opacity: 0; /* Começa escondido e transparente */
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    display: none;
+}
+.error.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Bônus: Tabela */
+.placeholder {
+    color: #888;
+    text-align: center;
+    padding: 40px 0;
+}
+#table-container {
+    overflow-x: auto; /* Permite scroll horizontal se a tabela for larga */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px 12px;
+    text-align: center;
+    vertical-align: middle; /* Garante alinhamento vertical também */
+}
+
+th {
+    background-color: #e9ecef;
+    font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Responsividade */
+
+/* Telas médias (Tablets) */
+@media (max-width: 992px) {
+    .converter-grid {
+        gap: 20px;
+    }
+    .container {
+        padding: 20px 30px;
+    }
+}
+
+/* Telas pequenas (Celulares) */
+@media (max-width: 768px) {
+    .converter-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    .container {
+        padding: 20px 15px;
+    }
+    .actions {
+        flex-direction: column;
+        align-items: stretch; /* Faz os botões ocuparem a largura */
+    }
+    header h1 {
+        font-size: 1.8rem;
+    }
+}
