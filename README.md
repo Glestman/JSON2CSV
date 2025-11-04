@@ -119,7 +119,7 @@ npm test
 
 ---
 
-## 🧠 Decisões de Design e Arquitetura
+## 🧠 Arquitetura e Decisões de Design
 
 Este projeto foi construído com algumas decisões chave para garantir qualidade e profissionalismo:
 
